@@ -1,0 +1,32 @@
+function openModal(service) {
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("modalTitle").innerText = service;
+    document.querySelector("form").dataset.service = service;
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+async function submitForm(e) {
+    e.preventDefault();
+
+    const name = document.querySelector("input[type='text']").value;
+    const email = document.querySelector("input[type='email']").value;
+    const service = document.querySelector("form").dataset.service;
+
+    const response = await fetch("/api/submit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, email, service })
+    });
+
+    const data = await response.json();
+    alert(data.message);
+    closeModal();
+
+
+
+}
